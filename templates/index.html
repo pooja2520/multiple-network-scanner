@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetSec Scanner - Network Security Assessment Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <div>
+                        <h1>NetSec Scanner</h1>
+                        <p>Advanced Network Reconnaissance & Vulnerability Assessment</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Input Section -->
+            <div class="left-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <h2>Target Configuration</h2>
+                    </div>
+
+                    <!-- Tab Switcher -->
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="single">Single IP</button>
+                        <button class="tab-btn" data-tab="bulk">Bulk IPs</button>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="input-section">
+                        <div id="single-tab" class="tab-content active">
+                            <label for="single-ip">IP Address</label>
+                            <input type="text" id="single-ip" placeholder="e.g., 192.168.1.1">
+                        </div>
+
+                        <div id="bulk-tab" class="tab-content">
+                            <label for="bulk-ips">IP Addresses (one per line)</label>
+                            <textarea id="bulk-ips" rows="8" placeholder="192.168.1.1&#10;192.168.1.2&#10;10.0.0.1"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Scan Button -->
+                    <button id="scan-btn" class="scan-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <span>Initiate Scan</span>
+                    </button>
+                </div>
+
+                <!-- Scan Info Panel -->
+                <div class="card">
+                    <div class="card-header">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="4 17 10 11 4 5"/>
+                            <line x1="12" y1="19" x2="20" y2="19"/>
+                        </svg>
+                        <h3>Scan Modules</h3>
+                    </div>
+                    <div class="module-list">
+                        <div class="module-item">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span>Reconnaissance</span>
+                        </div>
+                        <div class="module-item">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span>Port Scanning</span>
+                        </div>
+                        <div class="module-item">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span>Service Detection</span>
+                        </div>
+                        <div class="module-item">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span>Version Analysis</span>
+                        </div>
+                        <div class="module-item">
+                            <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span>Vulnerability Scan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Results Section -->
+            <div class="right-panel">
+                <!-- Initial State -->
+                <div id="initial-state" class="card center-content">
+                    <svg class="large-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <h3>Ready to Scan</h3>
+                    <p>Enter target IP addresses and initiate scan to begin security assessment</p>
+                </div>
+
+                <!-- Scanning State -->
+                <div id="scanning-state" class="card center-content" style="display: none;">
+                    <div class="spinner"></div>
+                    <h3>Scanning in Progress</h3>
+                    <p>Running comprehensive security assessment...</p>
+                    <div class="progress-steps">
+                        <div class="progress-step">Performing reconnaissance...</div>
+                        <div class="progress-step">Scanning ports...</div>
+                        <div class="progress-step">Detecting services...</div>
+                        <div class="progress-step">Analyzing vulnerabilities...</div>
+                    </div>
+                </div>
+
+                <!-- Results State -->
+                <div id="results-state" style="display: none;">
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="new-scan-btn" class="action-btn">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="1 4 1 10 7 10"/>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                            </svg>
+                            New Scan
+                        </button>
+                        <button id="download-btn" class="action-btn primary">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download Excel Report
+                        </button>
+                    </div>
+
+                    <!-- Results Container -->
+                    <div id="results-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
